@@ -4,6 +4,10 @@
 __pycache__/
 tmp/
 logs/
+ci-generated/
+bin/
+.pc/
+traces/
 
 # Strop ai-copilots (run scripts/wire-strop-ai-copilots.sh after strop bumps)
 .cursor/skills/strop-pipeline-pattern
