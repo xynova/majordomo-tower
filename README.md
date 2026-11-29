@@ -37,6 +37,15 @@ Served (app) repos stay clean. Default trigger is **pull mode**: cron polls SCM 
 
 No workflow files are required in the served repo.
 
+## GitHub repository variables and secrets (LLM jobs)
+
+Review and context digest jobs start **Polypus + Jaeger on the Actions runner** and derive the Polypus allow-list from `majordomo-central-config` (`majordomo config emit-polypus` in the majordomo CLI image).
+
+- **Variable** `POLYPUS_IMAGE` — gateway image (for example `ghcr.io/behaviorengineering/polypus:0.2.60`)
+- **Secret** `DEEPINFRA_API_KEY` — required when `_defaults.yaml` uses `deepinfra/...` models (current tower default)
+
+Rebuild `MAJORDOMO_IMAGE` after bumping the `.majordomo` pin so the CLI includes `config emit-polypus`.
+
 Clone with submodules:
 
 ```bash
