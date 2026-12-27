@@ -38,7 +38,7 @@ flowchart LR
 
 ## Glue (pack ownership)
 
-- Edit only inside the **cursor-packs** checkout (e.g. `.cursor/packs/shared` or a clone of xynova/cursor-packs), per `edit-cursor-packs`.
+- Edit only inside the **cursor-packs** checkout (a clone of xynova/cursor-packs), per `edit-cursor-packs`.
 - Branch from `origin/main` in that repo; do not commit pack bytes into majordomo-tower.
 - No new skill/rule **names** → link script allow-list unchanged.
 - After pack PR lands: bump consumer submodule pins (majordomo / tower) in a separate host commit.
