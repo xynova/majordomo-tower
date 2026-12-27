@@ -27,7 +27,27 @@ permissions:
   pull-requests: write
 
 jobs:
+  # The digest needs the factory licence. Without it, plan and digest are skipped.
+  # The secrets context is not available in a job-level `if`, so this job reports it.
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      licensed: ${{ steps.license.outputs.licensed }}
+    steps:
+      - name: Check for a context licence
+        id: license
+        env:
+          HAS_LICENSE: ${{ secrets.MAJORDOMO_CONTEXT_LICENSE != '' }}
+        run: |
+          set -euo pipefail
+          echo "licensed=${HAS_LICENSE}" >> "$GITHUB_OUTPUT"
+          if [ "${HAS_LICENSE}" != "true" ]; then
+            echo "::notice title=Context digest skipped::skipped: no context licence (secrets.MAJORDOMO_CONTEXT_LICENSE is not set)"
+          fi
+
   plan:
+    needs: preflight
+    if: needs.preflight.outputs.licensed == 'true'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
